@@ -1,0 +1,6 @@
+.idea
+target/
+/target
+/tmp
+*/application.properties
+src/main/resources/application.properties

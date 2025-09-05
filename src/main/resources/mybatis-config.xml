@@ -1,0 +1,30 @@
+<!--<?xml version="1.0" encoding="UTF-8" ?>-->
+<!--<!DOCTYPE configuration-->
+<!--        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"-->
+<!--        "https://mybatis.org/dtd/mybatis-3-config.dtd">-->
+<!--<configuration>-->
+<!--    <typeAliases>-->
+<!--&lt;!&ndash;        包扫描，别名，后面可以使用类名称&ndash;&gt;-->
+<!--        <package name="com.mybatis.mapper.model"/>-->
+<!--    </typeAliases>-->
+
+<!--    <environments default="development">-->
+<!--        <environment id="development">-->
+<!--            <transactionManager type="JDBC"/>-->
+<!--            <dataSource type="POOLED">-->
+<!--                <property name="driver" value="com.mysql.cj.jdbc.Driver"/>-->
+<!--                <property name="url" value="jdbc:mysql://master.db.io:6606/test_ht_sharding_db?serverTimeZone=UTC-8"/>-->
+<!--                <property name="username" value="sg_di_test"/>-->
+<!--                <property name="password" value="test"/>-->
+<!--            </dataSource>-->
+<!--        </environment>-->
+<!--    </environments>-->
+<!--    <mappers>-->
+<!--        &lt;!&ndash;    mapper 加载文件     &ndash;&gt;-->
+<!--&lt;!&ndash;        <mapper resource="com/mybatis/mapper/UsersMapper.xml"/>&ndash;&gt;-->
+
+<!--&lt;!&ndash;        mapper 代理的方式，包扫描&ndash;&gt;-->
+<!--        <package name="com.mybatis.mapper"/>-->
+
+<!--    </mappers>-->
+<!--</configuration>-->

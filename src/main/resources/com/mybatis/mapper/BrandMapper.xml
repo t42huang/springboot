@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.mybatis.mapper.BrandMapper">
+    <!--数据库的字段名和实体类的命名不一样，不能自动封装
+    怎么解决：
+    1. 使用别名， 让别名与实体类名一致
+    2. 定义sql片段 <sql> ***</sql>
+    3. resultMap, 自定义结果集，
+    resultMap 和resultType 只能使用一个
+    -->
+    <resultMap id="brandResultMap" type="com.mybatis.model.Brand">
+        <id column="id" property="id"/>
+        <result column="brand_name" property="brandName"/>
+        <result column="company_name" property="companyName"/>
+        <result column="description" property="description"/>
+        <result column="ordered" property="ordered"/>
+        <result column="status" property="status"/>
+    </resultMap>
+
+    <insert id="addBrand" useGeneratedKeys="true" keyProperty="id" >
+        insert into brand_tab (company_name, brand_name, description, ordered, status) values
+        (#{companyName}, #{brandName}, #{description}, #{ordered}, #{status});
+    </insert>
+
+    <update id="updateBrand">
+        update brand_tab
+        <set>
+            <if test="status != null">
+                status = #{status},
+            </if>
+            <if test="ordered != null">
+                ordered = #{ordered},
+            </if>
+            <if test="description != null and description != '' ">
+                description = #{description},
+            </if>
+            <if test="companyName != null and companyName != '' ">
+                company_name = #{companyName},
+            </if>
+            <if test="brandName != null and brandName != '' ">
+                brand_name = #{brandName},
+            </if>
+        </set>
+        where id = #{id};
+    </update>
+
+    <delete id="deleteById">
+        delete from brand_tab where id = #{id};
+    </delete>
+
+    <delete id="deleteByIds">
+        delete from brand_tab where id
+        in (
+            <foreach collection="array" item="id" separator=",">
+                #{id}
+            </foreach>
+        );
+    </delete>
+
+    <select id="selectAll" resultMap="brandResultMap">
+        select *
+        from brand_tab;
+    </select>
+    <!--
+     参数占位符
+     1. #{} 将其替换成 ？， 为了防止sql注入
+     2. ${} 拼sql，会存在sql注入的问题
+     3. 特殊字符处理：
+        1. 小于号 <, => 转义字符，&lt;
+        2. CADATA区
+    -->
+    <select id="selectById" resultType="com.mybatis.model.Brand">
+        select *
+        from brand_tab where id = #{id}
+    </select>
+    <!--测试-->
+    <select id="test" resultType="com.mybatis.model.Brand">
+        select *
+        from brand_tab where id &lt; #{id}
+    </select>
+
+    <select id="test2" resultType="com.mybatis.model.Brand">
+        select *
+        from brand_tab where id
+        <![CDATA[
+            <
+        ]]>
+        #{id}
+    </select>
+
+    <!--    &lt;!&ndash;条件查询&ndash;&gt;-->
+    <!--    <select id="selectByCondition" resultMap="brandResultMap">-->
+    <!--        select *-->
+    <!--        from brand_tab-->
+    <!--        where status = #{status}-->
+    <!--        and company_name like #{companyName}-->
+    <!--        and brand_name like #{brandName}-->
+    <!--    </select>-->
+
+    <!--动态条件查询-->
+    <select id="selectByCondition" resultMap="brandResultMap">
+        select *
+        from brand_tab
+        <where>
+            <if test="status != null">
+                and status = #{status}
+            </if>
+            <if test="companyName != null and companyName != '' ">
+                and company_name like #{companyName}
+            </if>
+            <if test="brandName != null and brandName != '' ">
+                and brand_name like #{brandName}
+            </if>
+        </where>
+    </select>
+
+    <select id="selectByConditionSingle" resultType="com.mybatis.model.Brand">
+        select *
+        from brand_tab
+        where
+        <choose>
+            <when test="status != null">
+                status = #{status}
+            </when>
+            <when test="companyName != null and companyName != '' ">
+                company_name like #{companyName}
+            </when>
+            <when test="brandName != null and brandName != '' ">
+                brand_name like #{brandName}
+            </when>
+            <otherwise>
+                1=1
+            </otherwise>
+        </choose>
+    </select>
+
+</mapper>
